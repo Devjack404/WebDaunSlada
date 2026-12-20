@@ -1,0 +1,408 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Torn from '../components/Torn.astro';
+import { site, wa, igUrl } from '../data/site';
+
+import logoWhite from '../assets/icons/logo-daunslada-white-DUMMY.svg';
+import heroAyam from '../assets/img/hero-ayam-geprek.png';
+import chili1 from '../assets/img/bahan-chili-01.png';
+import chili2 from '../assets/img/bahan-chili-02.png';
+import lettuce1 from '../assets/img/bahan-lettuce-leaf-01.png';
+import lettuce2 from '../assets/img/bahan-lettuce-leaf-02.png';
+import garlic from '../assets/img/bahan-garlic-01.png';
+import beans from '../assets/img/bahan-coffee-beans-01.png';
+
+import cutNasi from '../assets/img/cutout-nasi-rames.png';
+import cutGulai from '../assets/img/cutout-gulai.png';
+import cutAyam from '../assets/img/cutout-ayam-geprek.png';
+import cutSayur from '../assets/img/cutout-sayur.png';
+import cutKopi from '../assets/img/cutout-kopi.png';
+import cutMatcha from '../assets/img/cutout-matcha.png';
+
+import fotoAyam from '../assets/img/foto-ayam-geprek.jpg';
+import fotoNasi from '../assets/img/foto-nasi-rames.jpg';
+import fotoGulai from '../assets/img/foto-gulai.jpg';
+import fotoKopi from '../assets/img/foto-kopi.jpg';
+import fotoMatcha from '../assets/img/foto-matcha.jpg';
+
+import tHangat from '../assets/img/tempat-interior-hangat.jpg';
+import tTerang from '../assets/img/tempat-interior-terang.jpg';
+import tMeja from '../assets/img/tempat-meja-nongkrong.jpg';
+import tPojok from '../assets/img/tempat-pojok-kopi.jpg';
+import tWarung from '../assets/img/tempat-suasana-warung.jpg';
+import tDepan from '../assets/img/tempat-tampak-depan.jpg';
+import tokoDepan from '../assets/img/toko-depan.jpg';
+
+const nav = [
+  { href: '#menu', label: 'Menu' },
+  { href: '#favorit', label: 'Favorit' },
+  { href: '#nongkrong', label: 'Nongkrong' },
+  { href: '#tentang', label: 'Tentang' },
+  { href: '#galeri', label: 'Galeri' },
+  { href: '#kontak', label: 'Kontak' },
+];
+
+const kategori = [
+  { name: 'Nasi Rames', desc: 'Nasi dengan lauk & sayur rumahan', img: cutNasi, tone: 'leaf', tilt: -1.5, drop: 34 },
+  { name: 'Kuah Gulai', desc: 'Kuah gulai hangat khas rumahan', img: cutGulai, tone: 'forest', tilt: 0, drop: 0 },
+  { name: 'Ayam Geprek', desc: 'Ayam geprek dengan sambal', img: cutAyam, tone: 'sage', tilt: 2.5, drop: 46 },
+  { name: 'Aneka Sayur', desc: 'Aneka sayur masakan rumahan', img: cutSayur, tone: 'lime', tilt: 0, drop: 4 },
+  { name: 'Kopi & Minuman', desc: 'Kopi, matcha & aneka minuman', img: cutKopi, img2: cutMatcha, tone: 'sand', tilt: -2, drop: 22 },
+];
+
+const fasilitas = [
+  { icon: 'wifi', title: 'Wi-Fi gratis', desc: 'Gratis untuk pengunjung' },
+  { icon: 'motorbike', title: 'Parkir motor', desc: 'Tersedia tempat parkir motor' },
+  { icon: 'coffee', title: 'Kopi & matcha', desc: 'Juga aneka minuman lain' },
+  { icon: 'laptop', title: 'Nyaman untuk kerja', desc: 'Cocok untuk bekerja' },
+] as const;
+
+const galeri = [
+  { img: tWarung, alt: 'Pintu warung dengan tirai hijau', cls: 'g1' },
+  { img: fotoKopi, alt: 'Es kopi susu di atas meja', cls: 'g2' },
+  { img: fotoMatcha, alt: 'Es matcha dalam gelas', cls: 'g3' },
+  { img: tDepan, alt: 'Bangunan warung dengan motor parkir', cls: 'g4' },
+  { img: tPojok, alt: 'Pojok bar kopi pada malam hari', cls: 'g5' },
+  { img: tMeja, alt: 'Dua minuman dan laptop di meja bundar', cls: 'g6' },
+];
+---
+<Layout
+  title="Daun Slada Home Kitchen · Masakan rumahan di Bulustalan, Semarang"
+  description="Warung makan rumahan di Jl. Bulustalan V, Semarang. Nasi rames, kuah gulai, ayam geprek, aneka sayur, kopi dan matcha. Wi-Fi gratis, buka Senin–Sabtu 09.00–21.00."
+>
+  <a class="skip" href="#isi">Lewati ke isi</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="wrap header__bar">
+      <nav class="header__nav header__nav--l" aria-label="Navigasi utama, bagian kiri">
+        {nav.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="logo" href="#top" aria-label="Daun Slada Home Kitchen, ke atas">
+        <img src={logoWhite.src} width="180" height="60" alt="" />
+      </a>
+      <nav class="header__nav header__nav--r" aria-label="Navigasi utama, bagian kanan">
+        {nav.slice(3).map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn--line-lime header__wa" href={wa()} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={22} />{site.phoneDisplay}
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span class="sr-only">Buka menu</span>
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="mmenu" id="mobile-menu" data-mmenu hidden>
+      <nav aria-label="Navigasi utama">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn--amber btn--block" href={wa()} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={22} />Chat WhatsApp {site.phoneDisplay}
+      </a>
+    </div>
+  </header>
+
+  <main id="isi">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__panel" data-hero-panel aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="h-hero" data-hero-title>
+            <span class="line">Masakan rumahan</span>
+            <span class="line">spesial setiap hari</span>
+          </h1>
+          <p class="hero__lead" data-hero-in>Aneka menu rumahan spesial setiap harinya, dengan suasana nyaman untuk nongkrong dan bekerja.</p>
+          <div class="hero__ctas" data-hero-in>
+            <a class="btn btn--amber" href={wa('Halo Bu Yuni, mau pesan.')} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={22} />Pesan via WhatsApp
+            </a>
+            <a class="btn btn--line-white hero__menu-link" href="#menu">Lihat Menu</a>
+          </div>
+          <ul class="hero__facts" data-hero-in>
+            <li><span class="chip-ico"><Icon name="clock" size={18} /></span>{site.hoursShort}</li>
+            <li><span class="chip-ico"><Icon name="wifi" size={18} /></span>Wi-Fi gratis</li>
+            <li><span class="chip-ico"><Icon name="motorbike" size={18} /></span>Parkir motor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__plate" data-hero-plate>
+          <Image src={heroAyam} alt="" widths={[480, 780, 1100]} sizes="(min-width: 1024px) 760px, 110vw" loading="eager" fetchpriority="high" />
+        </div>
+        <Image class="bahan b-chili-top" data-float="1.2" data-depth="0.5" src={chili1} alt="" width={180} />
+        <Image class="bahan b-lettuce-top" data-float="1" data-depth="0.35" src={lettuce1} alt="" width={240} />
+        <Image class="bahan b-chili-right" data-float="0.8" data-depth="0.6" src={chili2} alt="" width={140} />
+        <Image class="bahan b-lettuce-left" data-float="0.6" data-depth="0.2" src={lettuce2} alt="" width={220} />
+        <Image class="bahan b-garlic" data-float="1.4" data-depth="0.45" src={garlic} alt="" width={120} />
+        <Image class="bahan b-lettuce-plate" data-float="0.9" data-depth="0.3" src={lettuce1} alt="" width={160} />
+      </div>
+    </section>
+
+    <!-- ============ KATEGORI ============ -->
+    <section class="kategori sec-cream" id="menu" aria-labelledby="kategori-title">
+      <Torn tone="cream" />
+      <div class="confetti" aria-hidden="true">
+        <i class="cf leaf" style="--x:21%;--y:9%;--r:20deg"></i>
+        <i class="cf leaf" style="--x:34%;--y:13%;--r:-40deg"></i>
+        <i class="cf star" style="--x:11%;--y:15%"></i>
+        <i class="cf dot" style="--x:40%;--y:10%"></i>
+        <i class="cf dot" style="--x:97%;--y:24%"></i>
+        <i class="cf leaf" style="--x:3%;--y:52%;--r:60deg"></i>
+        <i class="cf leaf" style="--x:96%;--y:36%;--r:-10deg"></i>
+        <i class="cf star" style="--x:4%;--y:72%"></i>
+        <i class="cf star" style="--x:42%;--y:88%"></i>
+        <i class="cf star" style="--x:63%;--y:90%"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head sec-head--center" data-reveal>
+          <h2 class="h-sec">Kategori menu</h2>
+          <p>Masakan rumahan dan minuman untuk teman makan, nongkrong, dan kerja.</p>
+        </header>
+      </div>
+      <div class="kat-track" data-kat-track>
+        <ul class="kat-list" role="list">
+          {kategori.map((k, i) => (
+            <li class={`kat kat--${k.tone}`} style={`--tilt:${k.tilt}deg;--drop:${k.drop}px`} data-kat>
+              <div class="kat__card">
+                <h3 class="h-card">{k.name}</h3>
+                <p>{k.desc}</p>
+                <a class="pill" href={wa(`Halo Bu Yuni, mau pesan ${k.name.toLowerCase()}.`)} target="_blank" rel="noopener" aria-label={`Pesan ${k.name} via WhatsApp`}>Pesan</a>
+              </div>
+              <div class={`kat__img ${k.img2 ? 'kat__img--duo' : ''}`} aria-hidden="true">
+                <Image src={k.img} alt="" widths={[260, 400]} sizes="260px" />
+                {k.img2 && <Image src={k.img2} alt="" widths={[200, 320]} sizes="200px" />}
+                {i === 2 && <Image class="kat__chili" src={chili1} alt="" width={90} />}
+                {i === 3 && <Image class="kat__lettuce" src={lettuce2} alt="" width={110} />}
+                {i === 4 && <Image class="kat__beans" src={beans} alt="" width={110} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="wrap kat-hint" aria-hidden="true">
+        <span>Geser untuk lihat menu lainnya</span>
+        <span class="kat-hint__bar"><i data-kat-progress></i></span>
+      </div>
+
+      <!-- ============ MENU ANDALAN ============ -->
+      <div class="wrap andalan" id="favorit">
+        <header class="sec-head" data-reveal>
+          <h2 class="h-sec">Menu andalan</h2>
+          <p>Tiga menu rumahan yang siap menemani makan siang dan malammu.</p>
+        </header>
+        <div class="andalan__grid">
+          <article class="feat feat--big" data-feat>
+            <div class="feat__body">
+              <span class="tag">Andalan</span>
+              <h3 class="h-feat">Ayam geprek</h3>
+              <Image class="feat__chili" src={chili1} alt="" width={110} aria-hidden="true" />
+              <p>Ayam goreng yang digeprek bersama sambal pedas.</p>
+              <a class="btn btn--amber btn--sm" href={wa('Halo Bu Yuni, mau pesan ayam geprek.')} target="_blank" rel="noopener">Pesan ayam geprek</a>
+            </div>
+            <div class="feat__photo" data-feat-photo>
+              <Picture src={fotoAyam} formats={['avif', 'webp']} alt="Ayam geprek dengan sambal di piring" widths={[400, 640, 900]} sizes="(min-width: 1024px) 290px, 100vw" />
+            </div>
+          </article>
+          <article class="feat feat--lime" data-feat>
+            <div class="feat__body">
+              <span class="tag">Spesial setiap hari</span>
+              <h3 class="h-card">Nasi rames</h3>
+              <Image class="feat__lettuce" src={lettuce2} alt="" width={90} aria-hidden="true" />
+              <p>Nasi dengan pilihan lauk dan sayur rumahan setiap harinya.</p>
+              <a class="btn btn--forest btn--sm" href={wa('Halo Bu Yuni, mau pesan nasi rames.')} target="_blank" rel="noopener">Pesan nasi rames</a>
+            </div>
+            <div class="feat__photo" data-feat-photo>
+              <Picture src={fotoNasi} formats={['avif', 'webp']} alt="Nasi rames dengan lauk di piring putih" widths={[300, 520]} sizes="(min-width: 1024px) 260px, 50vw" />
+            </div>
+          </article>
+          <article class="feat feat--leaf" data-feat>
+            <div class="feat__body">
+              <span class="tag">Hangat</span>
+              <h3 class="h-card">Kuah gulai</h3>
+              <p>Kuah gulai hangat, pas untuk teman nasi.</p>
+              <a class="btn btn--amber btn--sm" href={wa('Halo Bu Yuni, mau pesan kuah gulai.')} target="_blank" rel="noopener">Pesan kuah gulai</a>
+            </div>
+            <div class="feat__photo" data-feat-photo>
+              <Picture src={fotoGulai} formats={['avif', 'webp']} alt="Kuah gulai kuning dalam mangkuk" widths={[300, 520]} sizes="(min-width: 1024px) 260px, 50vw" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NONGKRONG ============ -->
+    <section class="nongkrong sec-forest" id="nongkrong" aria-labelledby="nongkrong-title">
+      <Torn tone="green" />
+      <div class="wrap nongkrong__grid">
+        <div class="nongkrong__media" aria-hidden="true">
+          <div class="nongkrong__big" data-parallax-img>
+            <Picture src={tHangat} formats={['avif', 'webp']} alt="" widths={[480, 800, 1120]} sizes="(min-width: 1024px) 560px, 100vw" />
+          </div>
+          <div class="nongkrong__small polaroid" data-pop>
+            <Image src={tMeja} alt="" widths={[260, 520]} sizes="250px" />
+          </div>
+          <Image class="nongkrong__beans" src={beans} alt="" width={140} data-depth="0.5" />
+        </div>
+        <div class="nongkrong__copy">
+          <h2 id="nongkrong-title" class="h-sec" data-reveal>Nyaman untuk nongkrong dan bekerja</h2>
+          <p class="lead" data-reveal>Mampir untuk makan, ngopi, atau menyelesaikan pekerjaan. Wi-Fi gratis dan tempat parkir motor tersedia untuk pengunjung.</p>
+          <ul class="fasilitas" role="list">
+            {fasilitas.map((f) => (
+              <li data-fas>
+                <span class="fas-ico"><Icon name={f.icon} size={24} /></span>
+                <span><strong>{f.title}</strong><small>{f.desc}</small></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TENTANG ============ -->
+    <section class="tentang sec-cream" id="tentang" aria-labelledby="tentang-title">
+      <Torn tone="cream" />
+      <div class="confetti" aria-hidden="true">
+        <i class="cf star" style="--x:3%;--y:14%"></i>
+        <i class="cf leaf" style="--x:48%;--y:14%;--r:30deg"></i>
+        <i class="cf star" style="--x:96%;--y:20%"></i>
+        <i class="cf dot" style="--x:49%;--y:90%"></i>
+      </div>
+      <div class="wrap tentang__grid">
+        <div class="tentang__copy">
+          <h2 id="tentang-title" class="h-sec" data-reveal>Dapur rumahan di Bulustalan</h2>
+          <p data-reveal>Daun Slada Home Kitchen adalah warung makan di Jl. Bulustalan V, Semarang, dengan aneka menu rumahan spesial setiap harinya: nasi rames, kuah gulai, ayam geprek, dan aneka sayur. Ada juga kopi, matcha, dan aneka minuman, dengan suasana nyaman untuk nongkrong dan bekerja.</p>
+          <ul class="tags" role="list" aria-label="Menu yang tersedia">
+            <li class="t-leaf" data-tag>Nasi rames</li>
+            <li class="t-forest" data-tag>Kuah gulai</li>
+            <li class="t-sage" data-tag>Ayam geprek</li>
+            <li class="t-lime" data-tag>Aneka sayur</li>
+          </ul>
+        </div>
+        <figure class="tentang__media" data-tentang>
+          <span class="tentang__block" aria-hidden="true" data-tentang-block></span>
+          <div class="tentang__photo">
+            <Picture src={tTerang} formats={['avif', 'webp']} alt="Interior warung yang terang dengan tanaman gantung" widths={[400, 700, 1080]} sizes="(min-width: 1024px) 540px, 92vw" />
+          </div>
+          <Image class="tentang__lettuce" src={lettuce1} alt="" width={160} aria-hidden="true" data-depth="0.4" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ GALERI ============ -->
+    <section class="galeri sec-embun" id="galeri" aria-labelledby="galeri-title">
+      <div class="confetti" aria-hidden="true">
+        <i class="cf leaf" style="--x:3%;--y:12%;--r:10deg"></i>
+        <i class="cf dot" style="--x:95%;--y:17%"></i>
+        <i class="cf dot" style="--x:3.5%;--y:78%"></i>
+        <i class="cf star" style="--x:96%;--y:77%"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <h2 id="galeri-title" class="h-sec">Galeri</h2>
+          <p>Ikuti keseharian Daun Slada di Instagram @{site.instagram}.</p>
+        </header>
+        <ul class="galeri__grid" role="list">
+          {galeri.map((g) => (
+            <li class={`gph ${g.cls}`} data-gph>
+              <Image src={g.img} alt={g.alt} widths={[320, 560, 900]} sizes="(min-width: 1024px) 40vw, 50vw" />
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn--leaf galeri__ig" href={igUrl} target="_blank" rel="noopener">
+          <Icon name="instagram" size={22} />Lihat di Instagram
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LOKASI ============ -->
+    <section class="lokasi sec-cream" id="kontak" aria-labelledby="lokasi-title">
+      <Torn tone="cream" />
+      <div class="confetti" aria-hidden="true">
+        <i class="cf star" style="--x:3%;--y:8%"></i>
+        <i class="cf leaf" style="--x:95.5%;--y:6%;--r:20deg"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <h2 id="lokasi-title" class="h-sec">Lokasi &amp; kontak</h2>
+          <p>Mampir langsung ke warung atau hubungi kami lewat WhatsApp.</p>
+        </header>
+        <div class="lokasi__grid">
+          <div class="info-card" data-reveal>
+            <dl class="info-list">
+              <div><dt><span class="fas-ico"><Icon name="map-pin" /></span>Alamat</dt><dd>{site.address}, {site.city}</dd></div>
+              <div><dt><span class="fas-ico"><Icon name="clock" /></span>Jam buka</dt><dd>{site.hoursLong}</dd></div>
+              <div><dt><span class="fas-ico"><Icon name="whatsapp" /></span>WhatsApp</dt><dd>{site.phoneDisplay}</dd></div>
+              <div><dt><span class="fas-ico"><Icon name="instagram" /></span>Instagram</dt><dd>@{site.instagram}</dd></div>
+            </dl>
+            <div class="info-card__ctas">
+              <a class="btn btn--line-leaf" href={site.mapsUrl} target="_blank" rel="noopener">Buka Google Maps</a>
+              <a class="btn btn--amber" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Chat WhatsApp</a>
+            </div>
+          </div>
+          <div class="lokasi__side">
+            <a class="mapcard" href={site.mapsUrl} target="_blank" rel="noopener" data-reveal>
+              <span class="mapcard__pin" aria-hidden="true"><Icon name="map-pin" size={28} /></span>
+              <strong>Buka di Google Maps</strong>
+              <span>{site.address}, Semarang</span>
+              <span class="mapcard__grid" aria-hidden="true"></span>
+            </a>
+            <div class="lokasi__toko" data-reveal>
+              <Picture src={tokoDepan} formats={['avif', 'webp']} alt="Tampak depan warung Daun Slada" widths={[400, 700, 1250]} sizes="(min-width: 1024px) 664px, 92vw" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer sec-forest">
+    <Torn tone="green" />
+    <div class="footer__pattern" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cta-band" data-cta>
+        <div>
+          <h2 class="h-cta">Tanya menu hari ini lewat WhatsApp</h2>
+          <p>Menu rumahan spesial setiap harinya. Chat dulu sebelum mampir.</p>
+        </div>
+        <a class="btn btn--forest btn--lg" href={wa('Halo Bu Yuni, menu hari ini apa saja?')} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={24} />Chat WhatsApp {site.phoneDisplay}
+        </a>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <img src={logoWhite.src} width="270" height="90" alt="Daun Slada Home Kitchen" loading="lazy" />
+          <p>Warung makan dengan aneka menu rumahan spesial setiap harinya.</p>
+        </div>
+        <div>
+          <h3 class="h-foot">Alamat</h3>
+          <p>{site.address}<br />{site.city}</p>
+        </div>
+        <div>
+          <h3 class="h-foot">Jam buka</h3>
+          <p>Senin–Sabtu<span class="br-d"><br /></span><span class="sep-m">, </span>09.00–21.00 WIB<br />Minggu libur</p>
+        </div>
+        <div>
+          <h3 class="h-foot">Kontak</h3>
+          <p><a href={wa()} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a><br /><a href={igUrl} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
+        </div>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 Daun Slada Home Kitchen</span>
+        <span>Foto dan logo masih contoh (dummy)</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="fab" href={wa()} target="_blank" rel="noopener" aria-label="Chat WhatsApp Daun Slada" data-fab>
+    <Icon name="whatsapp" size={26} />
+  </a>
+
+  <script>
+    import '../scripts/motion';
+  </script>
+</Layout>

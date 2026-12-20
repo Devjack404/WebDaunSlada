@@ -1,0 +1,22 @@
+---
+// Ikon dari folder vektor, warnanya diganti currentColor supaya mengikuti teks.
+const files = import.meta.glob('../assets/icons/icon-*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+interface Props {
+  name: 'clock' | 'coffee' | 'instagram' | 'laptop' | 'map-pin' | 'motorbike' | 'whatsapp' | 'wifi';
+  size?: number;
+  class?: string;
+}
+const { name, size = 24, class: cls = '' } = Astro.props;
+const raw = files[`../assets/icons/icon-${name}.svg`] ?? '';
+const svg = raw
+  .replace(/stroke="#[0-9A-Fa-f]{6}"/g, 'stroke="currentColor"')
+  .replace(/clip-path="url\(#clip1\)"/g, '')
+  .replace(/<defs>.*<\/defs>/s, '')
+  .replace(/width="24" height="24"/, `width="${size}" height="${size}" aria-hidden="true" focusable="false" class="icon ${cls}"`);
+---
+<Fragment set:html={svg} />

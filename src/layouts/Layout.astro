@@ -1,0 +1,54 @@
+---
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/clarity-city/400.css';
+import '@fontsource/clarity-city/500.css';
+import '@fontsource/clarity-city/600.css';
+import '@fontsource/clarity-city/700.css';
+import '../styles/global.css';
+import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1F4D2B" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={bebas} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="id_ID" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: `${site.name} ${site.tagline}`,
+      servesCuisine: 'Masakan rumahan Indonesia',
+      telephone: '+' + site.waNumber,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address,
+        addressLocality: 'Semarang',
+        addressRegion: 'Jawa Tengah',
+        addressCountry: 'ID',
+      },
+      openingHours: 'Mo-Sa 09:00-21:00',
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

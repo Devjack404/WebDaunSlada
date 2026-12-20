@@ -1,0 +1,15 @@
+---
+// Tepi sobekan kertas. Diletakkan di awal section, menjorok ke section sebelumnya.
+import cream from '../assets/icons/divider-torn-cream.svg?raw';
+import green from '../assets/icons/divider-torn-green.svg?raw';
+
+interface Props {
+  tone: 'cream' | 'green' | 'embun';
+  flip?: boolean;
+}
+const { tone, flip = false } = Astro.props;
+let svg = tone === 'green' ? green : cream;
+if (tone === 'embun') svg = cream.replace('#F6F0E1', '#E6F0D6').replace('#EADFC6', '#D3E3BC');
+svg = svg.replace('<svg width="1440" height="60"', '<svg preserveAspectRatio="none" aria-hidden="true" focusable="false"');
+---
+<div class:list={['torn', { 'torn--flip': flip }]} set:html={svg} />
