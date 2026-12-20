@@ -483,18 +483,15 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
 .feat__chili, .feat__lettuce { display: none; }
 @media (min-width: 768px) { .feat__chili, .feat__lettuce { display: block; } }
 
-.feat--big { grid-template-rows: auto 260px; }
-.feat--lime, .feat--leaf { grid-template-columns: 1fr 41%; min-height: 290px; }
+/* HP: semua kartu andalan bertumpuk, teks di atas dan foto lebar penuh menempel di bawah */
+.feat--big, .feat--lime, .feat--leaf { grid-template-rows: auto 260px; }
 .feat--lime .feat__body .btn { border-radius: var(--leaf-sm); }
-.feat--lime .tag { background: var(--cream); }
-.feat--leaf .tag { background: var(--embun); }
 
 @media (min-width: 768px) {
   .feat--big { grid-template-rows: none; grid-template-columns: 1fr 45%; min-height: 380px; }
   .feat--big .feat__body { justify-content: center; padding: 40px 32px; }
   .feat--big .feat__body .btn { margin-top: 0; }
-  .feat--lime, .feat--leaf { min-height: 220px; grid-template-columns: 1fr 44%; }
-  .feat--lime .tag, .feat--leaf .tag { background: var(--amber); }
+  .feat--lime, .feat--leaf { min-height: 220px; grid-template-rows: none; grid-template-columns: 1fr 44%; }
 }
 @media (min-width: 1024px) {
   .andalan { margin-top: 90px; }
@@ -669,8 +666,26 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
     linear-gradient(90deg, rgb(44 118 56 / 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-.lokasi__toko { overflow: hidden; border-radius: 4px; height: 130px; }
-.lokasi__toko picture, .lokasi__toko img { width: 100%; height: 100%; object-fit: cover; }
+.mapframe {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column;
+  height: 340px; background: var(--embun);
+  border: 2px solid rgb(44 118 56 / 0.35);
+  border-radius: 8px 8px 28px 8px;
+}
+.mapframe iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+/* Tautan di bawah peta, tidak menutupi logo atau kontrol Google */
+.mapframe__link {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 16px;
+  background: var(--embun); color: var(--leaf);
+  font-size: var(--t-14); font-weight: 600; text-decoration: none;
+  border-top: 2px solid rgb(44 118 56 / 0.35);
+  transition: background-color 0.2s, color 0.2s;
+}
+.mapframe__link:hover { background: var(--leaf); color: var(--white); }
+.lokasi__toko { overflow: hidden; border-radius: 28px 8px 28px 8px; aspect-ratio: 16 / 9; box-shadow: var(--shadow-card); }
+.lokasi__toko picture, .lokasi__toko img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 
 @media (min-width: 768px) {
   .info-card { padding: 36px 32px; }
@@ -682,10 +697,17 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
 }
 @media (min-width: 1024px) {
   .lokasi { padding: 100px 0 120px; }
-  .lokasi__grid { grid-template-columns: 560fr 664fr; gap: 32px; }
+  /* Kiri: kartu info lalu foto warung. Kanan: peta setinggi dua baris. */
+  .lokasi__grid {
+    grid-template-columns: 560fr 664fr; gap: 28px 32px;
+    grid-template-areas: 'info map' 'toko map';
+  }
+  .lokasi__side { display: contents; }
+  .info-card { grid-area: info; }
+  .mapframe { grid-area: map; height: auto; min-height: 520px; }
+  .lokasi__toko { grid-area: toko; }
   .info-card { padding: 40px 32px; }
-  .lokasi__side { gap: 28px; }
-  .lokasi__toko { height: 112px; border-radius: 4px 4px 24px 4px; }
+
 }
 
 /* =========================================================
@@ -705,7 +727,7 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
   background: var(--lime); color: var(--ink);
   padding: 30px 28px; border-radius: 22px 8px 36px 8px;
 }
-.cta-band p { font-size: var(--t-16); font-weight: 500; margin-top: 14px; }
+.cta-band p { font-size: var(--t-16); font-weight: 500; margin-top: 14px; max-width: 600px; }
 .cta-band .btn { border-radius: 12px 4px 22px 4px; padding: 0 16px; font-size: 0.9375rem; }
 .cta-band .btn .icon { display: none; }
 
@@ -725,7 +747,7 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
 }
 
 @media (min-width: 768px) {
-  .cta-band { flex-direction: row; align-items: center; justify-content: space-between; padding: 30px 40px; }
+  .cta-band { align-items: flex-start; padding: 32px 40px; }
   .cta-band .btn .icon { display: block; }
   .cta-band .btn { padding: 0 30px; font-size: var(--t-18); }
   .footer__cols { grid-template-columns: 1fr 1fr; }
@@ -733,7 +755,7 @@ html.menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
 }
 @media (min-width: 1024px) {
   .footer { padding-top: 110px; }
-  .cta-band { padding: 30px 44px 30px 40px; }
+  .cta-band { flex-direction: row; align-items: center; justify-content: space-between; padding: 30px 44px 30px 40px; }
   .cta-band p { margin-top: 18px; }
   .footer__cols { grid-template-columns: 448fr 280fr 260fr 268fr; gap: 0; margin-top: 56px; }
   .footer__brand p { display: block; margin-top: 30px; max-width: 300px; }

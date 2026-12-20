@@ -344,12 +344,18 @@ const galeri = [
             </div>
           </div>
           <div class="lokasi__side">
-            <a class="mapcard" href={site.mapsUrl} target="_blank" rel="noopener" data-reveal>
-              <span class="mapcard__pin" aria-hidden="true"><Icon name="map-pin" size={28} /></span>
-              <strong>Buka di Google Maps</strong>
-              <span>{site.address}, Semarang</span>
-              <span class="mapcard__grid" aria-hidden="true"></span>
-            </a>
+            <div class="mapframe" data-reveal>
+              <iframe
+                src={site.mapsEmbed}
+                title="Peta lokasi Daun Slada Home Kitchen, Jl. Bulustalan V, Semarang"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+              <a class="mapframe__link" href={site.mapsUrl} target="_blank" rel="noopener">
+                <Icon name="map-pin" size={18} />Buka di Google Maps
+              </a>
+            </div>
             <div class="lokasi__toko" data-reveal>
               <Picture src={tokoDepan} formats={['avif', 'webp']} alt="Tampak depan warung Daun Slada" widths={[400, 700, 1250]} sizes="(min-width: 1024px) 664px, 92vw" />
             </div>
@@ -366,11 +372,11 @@ const galeri = [
     <div class="wrap">
       <div class="cta-band" data-cta>
         <div>
-          <h2 class="h-cta">Tanya menu hari ini lewat WhatsApp</h2>
-          <p>Menu rumahan spesial setiap harinya. Chat dulu sebelum mampir.</p>
+          <h2 class="h-cta">Terima pesanan dan catering</h2>
+          <p>Pesan untuk makan sehari-hari atau catering acara seperti arisan, rapat, dan syukuran. Chat dulu untuk tanya menu dan jumlah porsi.</p>
         </div>
-        <a class="btn btn--forest btn--lg" href={wa('Halo Bu Yuni, menu hari ini apa saja?')} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={24} />Chat WhatsApp {site.phoneDisplay}
+        <a class="btn btn--forest btn--lg" href={wa('Halo Bu Yuni, saya mau pesan atau tanya catering.')} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={24} />Pesan via WhatsApp {site.phoneDisplay}
         </a>
       </div>
       <div class="footer__cols">
