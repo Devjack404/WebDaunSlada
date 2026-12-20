@@ -30,7 +30,13 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="id_ID" />
     <script is:inline>
-      document.documentElement.classList.add('js');
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-motion');
+        // Pengaman: kalau skrip animasi gagal dimuat, tampilkan semua isi hero.
+        setTimeout(function () { if (!window.__motionReady) d.classList.add('no-motion'); }, 3000);
+      })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
