@@ -47,6 +47,7 @@ src/
 - **prefers-reduced-motion**: semua animasi GSAP dan Lenis dimatikan, isi langsung tampil.
 - **HP**: tanpa Lenis, tanpa parallax mouse dan konfeti, amplitudo melayang lebih kecil.
 - Pengaman: kalau skrip animasi gagal dimuat dalam 3 detik, isi hero tetap ditampilkan.
+- **Pemuatan bertahap**: saat halaman dibuka hanya GSAP inti + SplitText (untuk intro hero) yang dijalankan. ScrollTrigger dimuat saat browser senggang, animasi tiap section baru disiapkan ketika section itu mendekati layar, dan Lenis dimuat setelah halaman selesai dimuat. Semua animasi hanya memakai transform dan opacity.
 
 ## Catatan
 
